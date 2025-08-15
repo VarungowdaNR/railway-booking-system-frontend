@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us – Indian Railways</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI', sans-serif; background-color:#f9f9f9; line-height:1.6; }
+    a { text-decoration:none; }
+    ul { list-style:none; }
+
+    :root {
+      --primary: #011930;
+      --secondary: #ff9933;
+      --accent: #033e05;
+      --text-light: #fff;
+      --gray: #777;
+    }
+
+    header { background-color: var(--primary); color: var(--text-light); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .logo h1 { font-size:1.5rem; }
+    nav ul.nav-links { display:flex; gap:1rem; }
+    nav ul.nav-links li a { color: var(--text-light); padding: 0.4rem 0.8rem; border-radius:4px; transition:0.3s; }
+    nav ul.nav-links li a.active, nav ul.nav-links li a:hover { background-color: var(--secondary); color:#000; }
+    .lang-toggle button { background: var(--secondary); border:none; color:#000; padding:0.4rem 0.8rem; border-radius:4px; cursor:pointer; }
+
+    .hero { background: linear-gradient(90deg,var(--primary),#005fa3); color: var(--text-light); text-align:center; padding:2.5rem 1rem; margin-bottom:1.5rem; }
+    .hero h2 { font-size:2rem; margin-bottom:0.5rem; }
+    .hero p { font-size:1.1rem; }
+
+    .contact-info-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:1.5rem; margin-bottom:2rem; }
+    .contact-box { background-color: rgba(255,255,255,0.9); border-left:6px solid var(--secondary); border-radius:10px; padding:1.5rem; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+    .contact-box:hover { transform: translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.12); }
+    .contact-box i { font-size:2rem; color: var(--secondary); margin-bottom:0.5rem; }
+    .contact-box h4 { margin:0.5rem 0; color: var(--primary); font-size:1.1rem; }
+    .contact-box p { color: var(--gray); font-size:0.95rem; line-height:1.4; }
+    .contact-box a { color: var(--primary); display:block; }
+    .contact-box a:hover { text-decoration:underline; }
+
+    .card { background-color: #fff; padding:1.5rem; border-radius:6px; border:1px solid #ddd; box-shadow:0 2px 6px rgba(0,0,0,0.05); margin-bottom:1.5rem; }
+    .card h3 { color: var(--primary); margin-bottom:1rem; }
+
+    form label { font-weight:600; color: var(--primary); }
+    form input[type="text"], form input[type="email"], form textarea { width:100%; padding:10px; margin-top:4px; margin-bottom:15px; border:1px solid #ccc; border-radius:4px; font-size:1rem; transition:border-color 0.3s; }
+    form input:focus, form textarea:focus { border-color: var(--secondary); outline:none; }
+    form button[type="submit"] { background-color: var(--primary); color:#fff; padding:0.6rem 1.2rem; border:none; border-radius:4px; cursor:pointer; transition:0.3s; }
+    form button[type="submit"]:hover { background-color: var(--secondary); color:#000; }
+    #formStatus { font-weight:bold; color:var(--accent); margin-top:10px; }
+
+    .message { background-color: #fff3cd; border:1px solid #ffeeba; padding:1rem; margin-top:2rem; border-left:5px solid #ffcc00; color:#856404; font-weight:bold; text-align:center; }
+
+    footer { background-color: var(--primary); color: var(--text-light); text-align:center; padding:1rem; margin-top:2rem; font-size:0.9rem; }
+
+    @media screen and (max-width:768px) { 
+      nav ul.nav-links { flex-direction: column; gap:0.5rem; margin-top:1rem; }
+      header { flex-direction: column; align-items:flex-start; }
+      .hero h2 { font-size:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1 data-i18n="title">Indian Railways</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="search.html" data-i18n="nav_search">Train Search</a></li>
+        <li><a href="schedule.html" data-i18n="nav_schedule">Train Schedule</a></li>
+        <li><a href="booking.html" data-i18n="nav_booking">Booking</a></li>
+        <li><a href="contact.html" class="active" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang-toggle">
+      <button id="langBtn">हिंदी</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <i class="fa fa-train moving-train"></i>
+    <h2 data-i18n="contact_heading">Contact & Support</h2>
+    <p data-i18n="contact_subheading">Need help? We’re here to assist you 24/7.</p>
+  </section>
+
+  <section>
+    <div class="contact-info-grid">
+
+      <!-- Location Card -->
+      <div class="contact-box">
+        <a href="https://maps.google.com/?q=Rail+Bhawan,+Raisina+Road,+New+Delhi+110001" target="_blank" style="text-decoration: none; color: inherit;">
+          <i class="fas fa-map-marker-alt"></i>
+          <h4>Head Office</h4>
+          <p>Rail Bhawan, Raisina Road, New Delhi – 110001</p>
+        </a>
+      </div>
+
+      <!-- Phone Card -->
+      <div class="contact-box">
+        <a href="tel:1800110139" style="text-decoration: none; color: inherit;">
+          <i class="fas fa-phone-alt"></i>
+          <h4>Phone Helpline</h4>
+          <p>Railway Enquiry: <strong>139</strong><br>IRCTC Customer Care: <strong>1800-110-139</strong></p>
+        </a>
+      </div>
+
+      <!-- Email Support Card -->
+      <div class="contact-box">
+        <i class="fas fa-envelope"></i>
+        <h4>Email Support</h4>
+        <p><a href="mailto:care@irctc.co.in">care@irctc.co.in</a></p>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="helpline_title">📞 Railway Helplines</h3>
+      <ul>
+        <li data-i18n="helpline_4">RailMadad (Complaints/Assistance): <a href="https://railmadad.indianrailways.gov.in" target="_blank">railmadad.indianrailways.gov.in</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="form_title">✉️ Contact Form</h3>
+      <form id="contactForm">
+        <label for="name" data-i18n="label_name">Full Name:</label><br />
+        <input type="text" id="name" name="name" required /><br />
+
+        <label for="email" data-i18n="label_email">Email Address:</label><br />
+        <input type="email" id="email" name="email" required /><br />
+
+        <label for="message" data-i18n="label_message">Your Message:</label><br />
+        <textarea id="message" name="message" rows="4" required></textarea><br />
+
+        <button type="submit" data-i18n="btn_submit">Submit</button>
+      </form>
+      <p id="formStatus"></p>
+    </div>
+
+    <div class="message" data-i18n="footer_message">
+      Please help Indian Railways and the Government of India in moving towards a <strong>digitized and cashless economy</strong>. Eradicate black money.
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 <span data-i18n="footer_railways">Indian Railways</span> | <span data-i18n="footer_system">Reservation System</span></p>
+    <p id="timestamp"></p>
+  </footer>
+
+  <script>
+    const translations = { 
+      en:{ title:"Indian Railways", nav_home:"Home", nav_search:"Train Search", nav_schedule:"Train Schedule", nav_booking:"Booking", nav_contact:"Contact",
+      contact_heading:"Contact & Support", contact_subheading:"Need help? We’re here to assist you 24/7.",
+      helpline_title:"📞 Railway Helplines", helpline_4:"RailMadad (Complaints/Assistance): <a href='https://railmadad.indianrailways.gov.in' target='_blank'>railmadad.indianrailways.gov.in</a>",
+      form_title:"✉️ Contact Form", label_name:"Full Name:", label_email:"Email Address:", label_message:"Your Message:", btn_submit:"Submit",
+      footer_message:"Please help Indian Railways and the Government of India in moving towards a <strong>digitized and cashless economy</strong>. Eradicate black money.",
+      footer_railways:"Indian Railways", footer_system:"Reservation System"
+      },
+      hi:{ title:"भारतीय रेलवे", nav_home:"मुखपृष्ठ", nav_search:"ट्रेन खोजें", nav_schedule:"ट्रेन समय सारणी", nav_booking:"बुकिंग", nav_contact:"संपर्क करें",
+      contact_heading:"संपर्क और सहायता", contact_subheading:"जरूरत है मदद की? हम 24/7 सहायता के लिए तैयार हैं।",
+      helpline_title:"📞 रेलवे हेल्पलाइन", helpline_4:"रेलमदद (शिकायत/सहायता): <a href='https://railmadad.indianrailways.gov.in' target='_blank'>railmadad.indianrailways.gov.in</a>",
+      form_title:"✉️ संपर्क फ़ॉर्म", label_name:"पूरा नाम:", label_email:"ईमेल पता:", label_message:"आपका संदेश:", btn_submit:"प्रस्तुत करें",
+      footer_message:"कृपया भारतीय रेलवे और भारत सरकार की डिजिटल और कैशलेस अर्थव्यवस्था की ओर बढ़ने में मदद करें। काले धन का उन्मूलन करें।",
+      footer_railways:"भारतीय रेलवे", footer_system:"आरक्षण प्रणाली"
+      }
+    };
+
+    let currentLang='en';
+    function setLanguage(lang){
+      currentLang=lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key=el.getAttribute('data-i18n');
+        if(translations[lang][key]) el.innerHTML=translations[lang][key];
+      });
+      document.getElementById("langBtn").textContent=lang==='en'?'हिंदी':'English';
+    }
+    document.getElementById("langBtn").addEventListener("click",()=>{ setLanguage(currentLang==='en'?'hi':'en'); });
+    setLanguage(currentLang);
+
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const name=document.getElementById("name").value;
+      const email=document.getElementById("email").value;
+      const message=document.getElementById("message").value;
+      const userMessage={ name,email,message,submittedAt:new Date().toISOString() };
+      const storedMessages=JSON.parse(localStorage.getItem("contactMessages")||"[]");
+      storedMessages.push(userMessage);
+      localStorage.setItem("contactMessages",JSON.stringify(storedMessages));
+      document.getElementById("formStatus").innerText="✅ Message submitted successfully!";
+      document.getElementById("contactForm").reset();
+    });
+
+    const ts=document.getElementById("timestamp");
+    const now=new Date();
+    ts.textContent=`${now.toLocaleDateString()} [${now.toLocaleTimeString()} IST]`;
+  </script>
+
+</body>
+</html>

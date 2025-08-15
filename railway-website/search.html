@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Trains – Indian Railways</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <h1 data-i18n="title">Indian Railways</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="search.html" class="active" data-i18n="nav_search">Train Search</a></li>
+        <li><a href="schedule.html" data-i18n="nav_schedule">Train Schedule</a></li>
+        <li><a href="booking.html" data-i18n="nav_booking">Booking</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang-toggle">
+      <button id="langBtn">हिंदी</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Moving Train -->
+<i class="fa fa-train moving-train"></i>
+
+    <h2 data-i18n="hero_heading">Search for Trains</h2>
+    <p data-i18n="hero_subheading">Find trains between stations and check availability.</p>
+  </section>
+
+  <!-- Train Search Form -->
+  <section>
+    <div class="card">
+      <form id="searchForm">
+        <label for="fromStation" data-i18n="label_from">From Station:</label>
+        <input type="text" id="fromStation" required />
+
+        <label for="toStation" data-i18n="label_to">To Station:</label>
+        <input type="text" id="toStation" required />
+
+        <label for="travelDate" data-i18n="label_date">Date of Journey:</label>
+        <input type="date" id="travelDate" required />
+
+        <button type="submit" data-i18n="btn_search">Search Trains</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- Quotes Section -->
+<section class="quotes-section">
+  <div class="quotes-card">
+    <p>🚆 "Trains are the lifeline of India, connecting every corner!"</p>
+    <p>🛤 "Journey is the destination, enjoy every station along the way!"</p>
+    <p>🎟 "Book your ticket, explore India, and make memories!"</p>
+  </div>
+</section>
+
+<!-- Floating Inbox / Chat Icons -->
+<div class="floating-inbox">
+  <i class="fas fa-envelope"></i>
+  <i class="fas fa-comment"></i>
+</div>
+
+
+  <!-- Results Section -->
+  <section id="results" style="display: none;">
+    <div class="card">
+      <h3 data-i18n="heading_results">Available Trains</h3>
+      <table id="trainResults">
+        <thead>
+          <tr>
+            <th data-i18n="col_train_no">Train Number</th>
+            <th data-i18n="col_train_name">Train Name</th>
+            <th data-i18n="col_departure">Departure</th>
+            <th data-i18n="col_arrival">Arrival</th>
+            <th data-i18n="col_class">Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Results will be injected here by search.js -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<!-- Floating Inbox / Chat Icons -->
+<div class="floating-inbox">
+  <i class="fas fa-envelope" id="contactBtn" title="Contact Us"></i>
+  <i class="fas fa-comment" id="chatBtn" title="Chat with Us"></i>
+</div>
+
+<!-- Contact Modal -->
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="contactClose">&times;</span>
+    <h3>Contact Us</h3>
+    <form id="contactForm">
+      <label for="cName">Name:</label>
+      <input type="text" id="cName" required>
+      <label for="cEmail">Email:</label>
+      <input type="email" id="cEmail" required>
+      <label for="cMessage">Message:</label>
+      <textarea id="cMessage" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- Chat Box -->
+<div id="chatBox" class="chat-box">
+  <div class="chat-header">
+    <span>Chat Support</span>
+    <span class="close" id="chatClose">&times;</span>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <p>Hi! How can we assist you?</p>
+  </div>
+  <input type="text" id="chatInput" placeholder="Type your message..." />
+</div>
+
+
+  
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 <span data-i18n="footer_railways">Indian Railways</span> | <span data-i18n="footer_system">Reservation System</span></p>
+    <p id="timestamp"></p>
+  </footer>
+
+  <!-- Multilingual Script -->
+  <script>
+    const translations = {
+      en: {
+        title: "Indian Railways",
+        nav_home: "Home",
+        nav_search: "Train Search",
+        nav_schedule: "Train Schedule",
+        nav_booking: "Booking",
+        nav_contact: "Contact",
+        hero_heading: "Search for Trains",
+        hero_subheading: "Find trains between stations and check availability.",
+        label_from: "From Station:",
+        label_to: "To Station:",
+        label_date: "Date of Journey:",
+        btn_search: "Search Trains",
+        heading_results: "Available Trains",
+        col_train_no: "Train Number",
+        col_train_name: "Train Name",
+        col_departure: "Departure",
+        col_arrival: "Arrival",
+        col_class: "Class",
+        footer_railways: "Indian Railways",
+        footer_system: "Reservation System"
+      },
+      hi: {
+        title: "भारतीय रेलवे",
+        nav_home: "मुखपृष्ठ",
+        nav_search: "ट्रेन खोजें",
+        nav_schedule: "ट्रेन समय सारणी",
+        nav_booking: "बुकिंग",
+        nav_contact: "संपर्क करें",
+        hero_heading: "ट्रेन खोजें",
+        hero_subheading: "स्टेशनों के बीच ट्रेन खोजें और उपलब्धता जांचें।",
+        label_from: "प्रस्थान स्टेशन:",
+        label_to: "गंतव्य स्टेशन:",
+        label_date: "यात्रा की तिथि:",
+        btn_search: "ट्रेन खोजें",
+        heading_results: "उपलब्ध ट्रेनें",
+        col_train_no: "ट्रेन नंबर",
+        col_train_name: "ट्रेन का नाम",
+        col_departure: "प्रस्थान",
+        col_arrival: "आगमन",
+        col_class: "श्रेणी",
+        footer_railways: "भारतीय रेलवे",
+        footer_system: "आरक्षण प्रणाली"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+      document.getElementById("langBtn").textContent = lang === 'en' ? 'हिंदी' : 'English';
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      const newLang = currentLang === 'en' ? 'hi' : 'en';
+      setLanguage(newLang);
+    });
+
+    setLanguage(currentLang);
+  </script>
+
+  <!-- Timestamp Script -->
+  <script>
+    const ts = document.getElementById("timestamp");
+    const now = new Date();
+    ts.textContent = `${now.toLocaleDateString()} [${now.toLocaleTimeString()} IST]`;
+  </script>
+
+  <!-- JS Files -->
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

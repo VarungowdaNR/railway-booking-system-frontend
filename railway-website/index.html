@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Indian Railways Reservation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <h1 data-i18n="title">Indian Railways</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+        <li><a href="search.html" data-i18n="nav_search">Train Search</a></li>
+        <li><a href="schedule.html" data-i18n="nav_schedule">Train Schedule</a></li>
+        <li><a href="booking.html" data-i18n="nav_booking">Booking</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang-toggle">
+      <button id="langBtn">हिंदी</button>
+    </div>
+  </header>
+
+  <!-- Main Banner -->
+  <section class="hero">
+<i class="fa fa-train moving-train"></i>
+    <h2 data-i18n="hero_heading">Welcome to Indian Railways Passenger Reservation Enquiry</h2>
+    <p data-i18n="hero_subheading">Book tickets, check schedules, and plan your travel—all from one place.</p>
+  </section>
+
+   <!-- Chatbot + Carousel Section -->
+  <section class="container">
+ 
+    <!-- Carousel -->
+    <div class="carousel">
+      <div class="slides" id="slides">
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+      </div>
+    </div>
+  <!-- Chatbot -->
+<div class="chatbot">
+  <div class="chat-header">Chat Assistant</div>
+  <div class="chat-body" id="chatBody">
+    <p><em>Hello! Ask me anything about trains. 🎤</em></p>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+    <button id="micButton" onclick="startListening()">🎤</button>
+  </div>
+</div>
+
+
+  </section>
+
+  <!-- Instructions Section -->
+  <section class="instructions">
+    <h3 data-i18n="how_to_book">🛤 How to Book a Train Ticket in India</h3>
+
+    <div class="card">
+      <h4 data-i18n="online_booking">Online Booking (IRCTC)</h4>
+      <ul>
+        <li data-i18n="online_1">You need a valid <strong>IRCTC user ID</strong> and password.</li>
+        <li data-i18n="online_2">Provide travel details: origin, destination, date, train class.</li>
+        <li data-i18n="online_3">Enter passenger details and payment info.</li>
+        <li data-i18n="online_4"><strong>Aadhar OTP verification is mandatory for Tatkal booking from July 15, 2025.</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4 data-i18n="offline_booking">Offline Booking (At the Counter)</h4>
+      <ul>
+        <li data-i18n="offline_1">No documents needed during booking.</li>
+        <li data-i18n="offline_2">You must carry a valid photo ID during travel.</li>
+        <li data-i18n="offline_3">Accepted IDs: Aadhar, Voter ID, Passport, PAN, Driving License, Student ID.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4 data-i18n="important_notes">Important Notes</h4>
+      <ul>
+        <li data-i18n="notes_1">The same ID used for booking must be shown to the ticket checker.</li>
+        <li data-i18n="notes_2">For Tatkal bookings, a self-attested photocopy of ID may be required.</li>
+      </ul>
+    </div>
+  </section>
+
+<!-- Services Section -->
+<section class="services">
+  <h3 class="services-title" data-i18n="services_title">📌 Our Services</h3>
+  <div class="services-grid">
+    <div class="service-card">
+      <i class="fas fa-ticket-alt"></i>
+      <p data-i18n="service_1">PNR Enquiry</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-train"></i>
+      <p data-i18n="service_2">Reserved Train Between Stations</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-chair"></i>
+      <p data-i18n="service_3">Seat Availability</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-rupee-sign"></i>
+      <p data-i18n="service_4">Fare Enquiry</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-calendar-alt"></i>
+      <p data-i18n="service_5">Reserved Train Schedule</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-user-check"></i>
+      <p data-i18n="service_6">Passenger Reservation Enquiry</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Digital India Message -->
+  <section class="message">
+    <p data-i18n="message_text">🙏 Please help Indian Railways and the Government of India in moving towards a <strong>digitized and cashless economy</strong>. Eradicate black money.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 <span data-i18n="footer_railways">Indian Railways</span> | <span data-i18n="footer_system">Reservation System</span></p>
+    <p id="timestamp"></p>
+  </footer>
+
+  <script>
+    // Translation dictionary
+    const translations = {
+      en: {
+        title: "Indian Railways",
+        nav_home: "Home",
+        nav_search: "Train Search",
+        nav_schedule: "Train Schedule",
+        nav_booking: "Booking",
+        nav_contact: "Contact",
+        hero_heading: "Welcome to Indian Railways Passenger Reservation Enquiry",
+        hero_subheading: "Book tickets, check schedules, and plan your travel—all from one place.",
+        how_to_book: "🛤 How to Book a Train Ticket in India",
+        online_booking: "Online Booking (IRCTC)",
+        online_1: "You need a valid IRCTC user ID and password.",
+        online_2: "Provide travel details: origin, destination, date, train class.",
+        online_3: "Enter passenger details and payment info.",
+        online_4: "Aadhar OTP verification is mandatory for Tatkal booking from July 15, 2025.",
+        offline_booking: "Offline Booking (At the Counter)",
+        offline_1: "No documents needed during booking.",
+        offline_2: "You must carry a valid photo ID during travel.",
+        offline_3: "Accepted IDs: Aadhar, Voter ID, Passport, PAN, Driving License, Student ID.",
+        important_notes: "Important Notes",
+        notes_1: "The same ID used for booking must be shown to the ticket checker.",
+        notes_2: "For Tatkal bookings, a self-attested photocopy of ID may be required.",
+        services_title: "📌 Services",
+        service_1: "PNR Enquiry",
+        service_2: "Reserved Train Between Stations",
+        service_3: "Seat Availability",
+        service_4: "Fare Enquiry",
+        service_5: "Reserved Train Schedule",
+        service_6: "Passenger Reservation Enquiry",
+        message_text: "🙏 Please help Indian Railways and the Government of India in moving towards a digitized and cashless economy. Eradicate black money.",
+        footer_railways: "Indian Railways",
+        footer_system: "Reservation System"
+      },
+      hi: {
+        title: "भारतीय रेलवे",
+        nav_home: "मुखपृष्ठ",
+        nav_search: "ट्रेन खोजें",
+        nav_schedule: "ट्रेन समय सारणी",
+        nav_booking: "बुकिंग",
+        nav_contact: "संपर्क करें",
+        hero_heading: "भारतीय रेलवे यात्री आरक्षण पूछताछ में आपका स्वागत है",
+        hero_subheading: "टिकट बुक करें, समय सारणी जांचें और अपनी यात्रा की योजना बनाएं - सब एक ही स्थान पर।",
+        how_to_book: "🛤 भारत में ट्रेन टिकट कैसे बुक करें",
+        online_booking: "ऑनलाइन बुकिंग (IRCTC)",
+        online_1: "आपके पास एक वैध IRCTC उपयोगकर्ता आईडी और पासवर्ड होना चाहिए।",
+        online_2: "यात्रा विवरण भरें: प्रस्थान, गंतव्य, तिथि, ट्रेन श्रेणी।",
+        online_3: "यात्री विवरण और भुगतान जानकारी दर्ज करें।",
+        online_4: "15 जुलाई 2025 से तत्काल बुकिंग के लिए आधार ओटीपी सत्यापन अनिवार्य है।",
+        offline_booking: "ऑफ़लाइन बुकिंग (काउंटर पर)",
+        offline_1: "बुकिंग के समय कोई दस्तावेज़ आवश्यक नहीं।",
+        offline_2: "यात्रा के दौरान एक वैध फोटो आईडी ले जाना अनिवार्य है।",
+        offline_3: "मान्य आईडी: आधार, वोटर आईडी, पासपोर्ट, पैन, ड्राइविंग लाइसेंस, छात्र आईडी।",
+        important_notes: "महत्वपूर्ण निर्देश",
+        notes_1: "बुकिंग में उपयोग की गई आईडी टिकट चेकर को दिखाना अनिवार्य है।",
+        notes_2: "तत्काल बुकिंग के लिए स्व-सत्यापित आईडी की फोटोकॉपी आवश्यक हो सकती है।",
+        services_title: "📌 सेवाएँ",
+        service_1: "पीएनआर पूछताछ",
+        service_2: "स्टेशनों के बीच आरक्षित ट्रेनें",
+        service_3: "सीट उपलब्धता",
+        service_4: "किराया पूछताछ",
+        service_5: "आरक्षित ट्रेन समय सारणी",
+        service_6: "यात्री आरक्षण पूछताछ",
+        message_text: "🙏 कृपया भारतीय रेलवे और भारत सरकार को डिजिटल और कैशलेस अर्थव्यवस्था की ओर बढ़ने में सहायता करें। काले धन को समाप्त करें।",
+        footer_railways: "भारतीय रेलवे",
+        footer_system: "आरक्षण प्रणाली"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+      document.getElementById("langBtn").textContent = lang === 'en' ? 'हिंदी' : 'English';
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      const newLang = currentLang === 'en' ? 'hi' : 'en';
+      setLanguage(newLang);
+    });
+
+    // Initialize with English
+    setLanguage(currentLang);
+  </script>
+<script>
+      // Chatbot logic
+    const recognition = window.SpeechRecognition || window.webkitSpeechRecognition
+      ? new (window.SpeechRecognition || window.webkitSpeechRecognition)()
+      : null;
+    function startListening() {
+      if (!recognition) {
+        alert("Your browser does not support speech recognition.");
+        return;
+      }
+      recognition.lang = 'en-IN';
+      recognition.start();
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("chatInput").value = transcript;
+        sendMessage();
+      };
+    }
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      const msg = input.value.trim();
+      if (!msg) return;
+      const chatBody = document.getElementById("chatBody");
+      chatBody.innerHTML += `<p><strong>You:</strong> ${msg}</p>`;
+      chatBody.innerHTML += `<p><strong>Bot:</strong> ${getBotReply(msg)}</p>`;
+      input.value = "";
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    const micButton = document.getElementById("micButton");
+
+function startListening() {
+  if (!('webkitSpeechRecognition' in window)) {
+    alert("Speech recognition not supported in this browser.");
+    return;
+  }
+
+  const recognition = new webkitSpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    micButton.classList.add("listening");
+    micButton.textContent = "🎤 Listening...";
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById("chatInput").value = transcript;
+  };
+
+  recognition.onerror = (event) => {
+    console.error("Speech recognition error:", event.error);
+  };
+
+  recognition.onend = () => {
+    micButton.classList.remove("listening");
+    micButton.textContent = "🎤";
+  };
+
+  recognition.start();
+}
+function getBotReply(message) {
+  const lower = message.toLowerCase();
+
+  // Specific keyword replies come first
+  if (lower.includes("book") && lower.includes("ticket")) {
+    return "You can book tickets via IRCTC online, at station counters, or through authorized agents.";
+  }
+
+  if (lower.includes("pnr")) {
+    return "You can check your PNR status on the official Indian Railways website or apps like NTES and IRCTC.";
+  }
+
+  if (lower.includes("train schedule") || lower.includes("timing") || lower.includes("departure") || lower.includes("arrival")) {
+    return "You can find train schedules and timings on the Train Schedule page using your train number or name.";
+  }
+
+  if (lower.includes("availability") || lower.includes("seats") || lower.includes("quota")) {
+    return "Check seat availability by entering your source and destination on the Seat Availability page.";
+  }
+
+  if (lower.includes("fare") || lower.includes("cost") || lower.includes("price")) {
+    return "You can check train fares based on class and route on the Fare Enquiry page.";
+  }
+
+  if (lower.includes("cancel") || lower.includes("cancellation")) {
+    return "You can cancel your train tickets through IRCTC or at the reservation counter. Refunds depend on cancellation time and ticket type.";
+  }
+
+  if (lower.includes("refund")) {
+    return "Refunds are processed as per IRCTC rules. For online tickets, the amount is credited to your payment method in 3–7 days.";
+  }
+
+  if (lower.includes("train") || lower.includes("between")) {
+    return "Use the 'Train Between Stations' feature. Enter your source and destination to view all available trains.";
+  }
+
+  if (lower.includes("tatkal")) {
+    return "Tatkal bookings open at 10 AM for AC classes and 11 AM for non-AC, one day before the journey. Aadhar OTP is required.";
+  }
+
+  if (lower.includes("irctc")) {
+    return "IRCTC is the official railway booking portal. You’ll need to register for an account to book online tickets.";
+  }
+
+  if (lower.includes("id") || lower.includes("document")) {
+    return "Accepted IDs for travel: Aadhar card, Voter ID, Passport, Driving License, PAN card, or Student ID (with photo).";
+  }
+
+  if (lower.includes("aadhar") || lower.includes("otp")) {
+    return "Aadhar-linked mobile numbers are required for OTP during Tatkal and other secure bookings.";
+  }
+
+  if (lower.includes("platform") || lower.includes("which platform")) {
+    return "Platform numbers are usually announced 30 minutes before departure and can be found on station boards or NTES.";
+  }
+
+  if (lower.includes("chart") || lower.includes("chart preparation")) {
+    return "Final reservation charts are usually prepared 4 hours before train departure.";
+  }
+
+  if (lower.includes("class") || lower.includes("ac") || lower.includes("sleeper")) {
+    return "Classes include General, Sleeper (SL), AC 3-Tier (3A), AC 2-Tier (2A), AC First (1A), and Executive Chair Car (EC).";
+  }
+
+  if (lower.includes("meal") || lower.includes("food")) {
+    return "IRCTC provides meals on many trains. You can also pre-book meals or order online at select stations.";
+  }
+
+  if (lower.includes("luggage") || lower.includes("bag") || lower.includes("baggage")) {
+    return "Luggage limit varies by class. Excess luggage may need to be booked in the luggage coach.";
+  }
+
+  if (lower.includes("station") && lower.includes("code")) {
+    return "Every station has a unique 2-4 letter code. For example, NDLS = New Delhi, CSMT = Mumbai CST.";
+  }
+
+  if (lower.includes("mobile ticket") || lower.includes("sms ticket")) {
+    return "Yes, mobile tickets and SMS confirmations are valid ID proofs for travel. Carry a valid photo ID too.";
+  }
+
+  if (lower.includes("help") || lower.includes("support")) {
+    return "You can reach Indian Railways helpline at 139 or visit the Help section on the website.";
+  }
+
+  if (lower.includes("language")) {
+    return "You can change the site language between English and Hindi using the toggle button at the top-right.";
+  }
+
+  if (lower.includes("track train") || lower.includes("live status") || lower.includes("running status")) {
+    return "Use NTES or the 'Live Train Status' feature to track trains in real time using train number or name.";
+  }
+
+  if (lower.includes("senior citizen") || lower.includes("concession")) {
+    return "Senior citizens and some categories are eligible for fare concessions. Proof is required during booking.";
+  }
+
+  if (lower.includes("child") || lower.includes("infant") || lower.includes("minor")) {
+    return "Children under 5 travel free without a seat. For children above 5, a half or full fare may apply depending on the class.";
+  }
+
+  if (lower.includes("disabled") || lower.includes("divyang")) {
+    return "Divyang passengers get concessional tickets and reserved berths. Bring a valid ID during travel.";
+  }
+
+  if (lower.includes("parcel") || lower.includes("courier")) {
+    return "You can send luggage or goods via the Indian Railways parcel service. Inquire at the parcel office.";
+  }
+
+  // Gratitude and greetings
+  if (lower.includes("thank you") || lower.includes("thanks")) {
+    return "You're welcome! Let me know if you have more questions.";
+  }
+
+  if (lower.includes("hi") || lower.includes("hello") || lower.includes("namaste")) {
+    return "Hello! How can I assist you with Indian Railways today? 🚆";
+  }
+
+  if (lower.trim() === "") {
+    return "Please enter a question so I can help you.";
+  }
+
+  return "Sorry, I didn’t understand that. Try asking about booking, cancellations, classes, seat availability, or PNR status.";
+}
+    // Carousel
+    let currentSlide = 0;
+    const slideContainer = document.getElementById("slides");
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % 3;
+      slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }, 4000);
+  </script>
+</script>
+  <script>
+    const ts = document.getElementById("timestamp");
+    const now = new Date();
+    ts.textContent = `${now.toLocaleDateString()} [${now.toLocaleTimeString()} IST]`;
+
+  </script>
+</body>
+</html>

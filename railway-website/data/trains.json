@@ -1,0 +1,74 @@
+[
+  {
+    "number": "12345",
+    "name": "Rajdhani Express",
+    "from": "Delhi",
+    "to": "Mumbai",
+    "departure": "06:00",
+    "arrival": "18:00",
+    "days": ["Mon", "Wed", "Fri"],
+    "classes": ["Sleeper", "AC 3 Tier", "AC 2 Tier"],
+    "fare": {
+      "Sleeper": 450,
+      "AC 3 Tier": 1200,
+      "AC 2 Tier": 1800
+    }
+  },
+  {
+    "number": "67890",
+    "name": "Shatabdi Express",
+    "from": "Delhi",
+    "to": "Chandigarh",
+    "departure": "07:30",
+    "arrival": "11:00",
+    "days": ["Daily"],
+    "classes": ["AC Chair Car", "Executive Chair Car"],
+    "fare": {
+      "AC Chair Car": 600,
+      "Executive Chair Car": 950
+    }
+  },
+  {
+    "number": "54321",
+    "name": "Garib Rath",
+    "from": "Mumbai",
+    "to": "Delhi",
+    "departure": "20:00",
+    "arrival": "08:00",
+    "days": ["Tue", "Thu", "Sun"],
+    "classes": ["Sleeper", "AC 3 Tier"],
+    "fare": {
+      "Sleeper": 500,
+      "AC 3 Tier": 1100
+    }
+  },
+  {
+    "number": "11111",
+    "name": "Duronto Express",
+    "from": "Bangalore",
+    "to": "Kolkata",
+    "departure": "16:00",
+    "arrival": "18:30",
+    "days": ["Mon", "Thu"],
+    "classes": ["Sleeper", "AC 2 Tier", "AC First Class"],
+    "fare": {
+      "Sleeper": 700,
+      "AC 2 Tier": 1500,
+      "AC First Class": 2400
+    }
+  },
+  {
+    "number": "22222",
+    "name": "Intercity Express",
+    "from": "Chennai",
+    "to": "Coimbatore",
+    "departure": "08:00",
+    "arrival": "13:30",
+    "days": ["Daily"],
+    "classes": ["Sleeper", "AC Chair Car"],
+    "fare": {
+      "Sleeper": 350,
+      "AC Chair Car": 650
+    }
+  }
+]

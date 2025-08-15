@@ -1,0 +1,54 @@
+{
+  "12345": {
+    "name": "Rajdhani Express",
+    "schedule": [
+      { "station": "New Delhi", "arrival": "--", "departure": "18:00", "stop": "--" },
+      { "station": "Kanpur", "arrival": "21:00", "departure": "21:10", "stop": "10 min" },
+      { "station": "Allahabad", "arrival": "23:30", "departure": "23:35", "stop": "5 min" },
+      { "station": "Mumbai Central", "arrival": "08:30", "departure": "--", "stop": "--" }
+    ]
+  },
+  "22691": {
+    "name": "Rajya Rani Express",
+    "schedule": [
+      { "station": "Bangalore", "arrival": "--", "departure": "06:00", "stop": "--" },
+      { "station": "Mandya", "arrival": "07:00", "departure": "07:05", "stop": "5 min" },
+      { "station": "Mysore", "arrival": "09:00", "departure": "--", "stop": "--" }
+    ]
+  },
+  "12567": {
+    "name": "Kamakhya Express",
+    "schedule": [
+      { "station": "Howrah", "arrival": "--", "departure": "20:00", "stop": "--" },
+      { "station": "Asansol", "arrival": "23:15", "departure": "23:20", "stop": "5 min" },
+      { "station": "Patna", "arrival": "05:45", "departure": "05:55", "stop": "10 min" },
+      { "station": "Kamakhya", "arrival": "14:00", "departure": "--", "stop": "--" }
+    ]
+  },
+  "11019": {
+    "name": "Konark Express",
+    "schedule": [
+      { "station": "Mumbai CST", "arrival": "--", "departure": "14:00", "stop": "--" },
+      { "station": "Pune", "arrival": "18:30", "departure": "18:40", "stop": "10 min" },
+      { "station": "Nagpur", "arrival": "04:30", "departure": "04:40", "stop": "10 min" },
+      { "station": "Bhubaneswar", "arrival": "13:00", "departure": "--", "stop": "--" }
+    ]
+  },
+  "12951": {
+    "name": "Mumbai Rajdhani",
+    "schedule": [
+      { "station": "Mumbai Central", "arrival": "--", "departure": "17:00", "stop": "--" },
+      { "station": "Vadodara", "arrival": "20:20", "departure": "20:25", "stop": "5 min" },
+      { "station": "Ratlam", "arrival": "00:10", "departure": "00:15", "stop": "5 min" },
+      { "station": "New Delhi", "arrival": "08:35", "departure": "--", "stop": "--" }
+    ]
+  },
+  "22823": {
+    "name": "Duronto Express",
+    "schedule": [
+      { "station": "Bhubaneswar", "arrival": "--", "departure": "06:00", "stop": "--" },
+      { "station": "Vizag", "arrival": "10:45", "departure": "10:50", "stop": "5 min" },
+      { "station": "Secunderabad", "arrival": "17:00", "departure": "--", "stop": "--" }
+    ]
+  }
+}

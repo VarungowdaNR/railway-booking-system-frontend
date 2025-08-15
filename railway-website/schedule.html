@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train Schedule – Indian Railways</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Font Awesome for train icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header role="banner">
+    <div class="logo">
+      <h1 data-i18n="title">Indian Railways</h1>
+    </div>
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="search.html" data-i18n="nav_search">Train Search</a></li>
+        <li><a href="schedule.html" class="active" aria-current="page" data-i18n="nav_schedule">Train Schedule</a></li>
+        <li><a href="booking.html" data-i18n="nav_booking">Booking</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang-toggle">
+      <button id="langBtn" type="button" aria-label="Toggle Language">हिंदी</button>
+    </div>
+  </header>
+
+  <section class="hero" role="region" aria-labelledby="heroHeading">
+    <i class="fa fa-train"></i>
+    <i class="fa fa-train moving-train"></i>
+
+    <h2 id="heroHeading" data-i18n="hero_heading">Train Schedule</h2>
+    <p data-i18n="hero_subheading">View route, arrival, and departure details of any train.</p>
+    <div class="quote">🚆 "Trains are the lifeline of India, connecting every corner!"</div>
+  </section>
+
+  <main role="main">
+    <section aria-labelledby="searchTrain">
+      <div class="card">
+        <h3 id="searchTrain" data-i18n="enter_train_number">🔎 Enter Train Number</h3>
+        <label for="trainNumberInput" class="visually-hidden" data-i18n="enter_train_number">Enter Train Number</label>
+        <input type="text" id="trainNumberInput" name="trainNumber" placeholder="e.g., 12345" aria-describedby="trainNumberHelp" />
+        <small id="trainNumberHelp" class="form-text">Enter a valid train number to see its schedule.</small>
+        <button id="viewScheduleBtn" type="button" data-i18n="btn_view_schedule">View Schedule</button>
+      </div>
+
+      <div id="scheduleResult" class="card" hidden>
+        <h3>
+          <span data-i18n="schedule_for">📋 Schedule for</span>
+          <span id="trainName"></span>
+        </h3>
+        <table id="scheduleTable" aria-label="Train Schedule">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="table_station">Station</th>
+              <th scope="col" data-i18n="table_arrival">Arrival</th>
+              <th scope="col" data-i18n="table_departure">Departure</th>
+              <th scope="col" data-i18n="table_stop_time">Stop Time</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; <span id="year"></span> <span data-i18n="footer_railways">Indian Railways</span> | <span data-i18n="footer_system">Reservation System</span></p>
+    <p id="timestamp"></p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Indian Railways",
+        nav_home: "Home",
+        nav_search: "Train Search",
+        nav_schedule: "Train Schedule",
+        nav_booking: "Booking",
+        nav_contact: "Contact",
+        hero_heading: "Train Schedule",
+        hero_subheading: "View route, arrival, and departure details of any train.",
+        enter_train_number: "🔎 Enter Train Number",
+        btn_view_schedule: "View Schedule",
+        schedule_for: "📋 Schedule for",
+        table_station: "Station",
+        table_arrival: "Arrival",
+        table_departure: "Departure",
+        table_stop_time: "Stop Time",
+        footer_railways: "Indian Railways",
+        footer_system: "Reservation System"
+      },
+      hi: {
+        title: "भारतीय रेलवे",
+        nav_home: "मुखपृष्ठ",
+        nav_search: "ट्रेन खोजें",
+        nav_schedule: "ट्रेन समय सारणी",
+        nav_booking: "बुकिंग",
+        nav_contact: "संपर्क करें",
+        hero_heading: "ट्रेन समय सारणी",
+        hero_subheading: "किसी भी ट्रेन का मार्ग, आगमन और प्रस्थान विवरण देखें।",
+        enter_train_number: "🔎 ट्रेन नंबर दर्ज करें",
+        btn_view_schedule: "समय सारणी देखें",
+        schedule_for: "📋 समय सारणी:",
+        table_station: "स्टेशन",
+        table_arrival: "आगमन",
+        table_departure: "प्रस्थान",
+        table_stop_time: "रुकने का समय",
+        footer_railways: "भारतीय रेलवे",
+        footer_system: "आरक्षण प्रणाली"
+      }
+    };
+
+    let currentLang = "en";
+    function setLanguage(lang){
+      currentLang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.getAttribute("data-i18n");
+        if(translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+      document.getElementById("langBtn").textContent = lang==="en"?"हिंदी":"English";
+    }
+    document.getElementById("langBtn").addEventListener("click", ()=>setLanguage(currentLang==="en"?"hi":"en"));
+    setLanguage(currentLang);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("timestamp").textContent = new Date().toLocaleString("en-IN", {timeZone:"Asia/Kolkata"}) + " IST";
+  </script>
+
+    <script src="js/main.js"></script>
+  <script src="js/schedule.js"></script>
+</body>
+</html>

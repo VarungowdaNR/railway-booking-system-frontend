@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment – Indian Railways</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <h1>Indian Railways</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Train Search</a></li>
+        <li><a href="schedule.html">Train Schedule</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang-toggle">
+      <button>हिंदी</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Payment Gateway</h2>
+    <p>Complete your ticket booking by providing payment details.</p>
+  </section>
+
+  <!-- Payment Form -->
+  <section>
+    <div class="card">
+      <form id="paymentForm">
+        <label for="cardName">Name on Card:</label>
+        <input type="text" id="cardName" required />
+
+        <label for="cardNumber">Card Number:</label>
+        <input type="text" id="cardNumber" maxlength="16" pattern="\d{16}" placeholder="16-digit card number" required />
+
+        <label for="expiry">Expiry Date:</label>
+        <input type="month" id="expiry" required />
+
+        <label for="cvv">CVV:</label>
+        <input type="password" id="cvv" maxlength="3" pattern="\d{3}" placeholder="3-digit CVV" required />
+
+        <button type="submit">Pay Now</button>
+      </form>
+      <p id="paymentStatus" style="margin-top: 10px; font-weight: bold;"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Indian Railways | Reservation System</p>
+    <p id="timestamp"></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>
